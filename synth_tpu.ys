@@ -1,0 +1,5 @@
+read_verilog rtl/tinytpu_top.v
+hierarchy -check -top mac_array
+proc; opt; fsm; opt; memory; opt;
+techmap; opt;
+stat

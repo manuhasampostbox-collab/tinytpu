@@ -1,0 +1,46 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Fri Mar 27 06:31:12 2026
+[*]
+[dumpfile] "/home/manuhasa/tinytpu/tb_mac_unit.vcd"
+[dumpfile_mtime] "Fri Mar 27 06:09:45 2026"
+[dumpfile_size] 1984
+[savefile] "/home/manuhasa/tinytpu/first.gtkw"
+[timestart] 0
+[size] 1920 1080
+[pos] -27 -24
+*-14.609666 11000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 297
+[signals_width] 187
+[sst_expanded] 1
+[sst_vpaned_height] 324
+@28
+tb_mac_unit.rst_n
+tb_mac_unit.en
+@22
+tb_mac_unit.a[7:0]
+@800022
+tb_mac_unit.b[7:0]
+@28
+(0)tb_mac_unit.b[7:0]
+(1)tb_mac_unit.b[7:0]
+(2)tb_mac_unit.b[7:0]
+(3)tb_mac_unit.b[7:0]
+(4)tb_mac_unit.b[7:0]
+(5)tb_mac_unit.b[7:0]
+(6)tb_mac_unit.b[7:0]
+(7)tb_mac_unit.b[7:0]
+@1001200
+-group_end
+@22
+tb_mac_unit.acc[31:0]
+@28
+tb_mac_unit.clk
+tb_mac_unit.clk
+tb_mac_unit.rst_n
+@22
+tb_mac_unit.a[7:0]
+tb_mac_unit.acc[31:0]
+tb_mac_unit.a[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

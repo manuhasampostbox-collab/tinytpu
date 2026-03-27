@@ -1,0 +1,269 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x63d002a294f0 .scope module, "tb_mac_unit" "tb_mac_unit" 2 2;
+ .timescale -9 -12;
+v0x63d002a8a1d0_0 .var "a", 7 0;
+v0x63d002a8a2b0_0 .net "acc", 31 0, v0x63d002a89a70_0;  1 drivers
+v0x63d002a8a350_0 .var "b", 7 0;
+v0x63d002a8a450_0 .var "clk", 0 0;
+v0x63d002a8a520_0 .var "clr", 0 0;
+v0x63d002a8a5c0_0 .var "en", 0 0;
+v0x63d002a8a690_0 .var/i "f", 31 0;
+v0x63d002a8a730_0 .net "overflow", 0 0, L_0x63d002a9b230;  1 drivers
+v0x63d002a8a800_0 .var/i "p", 31 0;
+v0x63d002a8a8a0_0 .var "rst_n", 0 0;
+E_0x63d002a6c3e0 .event posedge, v0x63d002a89c30_0;
+S_0x63d002a29680 .scope task, "check" "check" 2 8, 2 8 0, S_0x63d002a294f0;
+ .timescale -9 -12;
+v0x63d002a57320_0 .var "exp", 31 0;
+v0x63d002a58170_0 .var "got", 31 0;
+v0x63d002a58bd0_0 .var "lbl", 79 0;
+TD_tb_mac_unit.check ;
+    %load/vec4 v0x63d002a58170_0;
+    %load/vec4 v0x63d002a57320_0;
+    %cmp/e;
+    %jmp/0xz  T_0.0, 6;
+    %vpi_call 2 9 "$display", "  PASS | %s | %0d", v0x63d002a58bd0_0, v0x63d002a58170_0 {0 0 0};
+    %load/vec4 v0x63d002a8a800_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x63d002a8a800_0, 0, 32;
+    %jmp T_0.1;
+T_0.0 ;
+    %vpi_call 2 10 "$display", "  FAIL | %s | got=%0d exp=%0d", v0x63d002a58bd0_0, v0x63d002a58170_0, v0x63d002a57320_0 {0 0 0};
+    %load/vec4 v0x63d002a8a690_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x63d002a8a690_0, 0, 32;
+T_0.1 ;
+    %end;
+S_0x63d002a88d70 .scope module, "dut" "mac_unit" 2 5, 3 1 0, S_0x63d002a294f0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "en";
+    .port_info 3 /INPUT 1 "clr";
+    .port_info 4 /INPUT 8 "a";
+    .port_info 5 /INPUT 8 "b";
+    .port_info 6 /OUTPUT 32 "acc";
+    .port_info 7 /OUTPUT 1 "overflow";
+P_0x63d002a55b20 .param/l "ACC_W" 0 3 1, +C4<00000000000000000000000000100000>;
+P_0x63d002a55b60 .param/l "DATA_W" 0 3 1, +C4<00000000000000000000000000001000>;
+v0x63d002a59500_0 .net *"_ivl_0", 15 0, L_0x63d002a8a970;  1 drivers
+L_0x79d2c7ace0a8 .functor BUFT 1, C4<11111111111111111111111111111111>, C4<0>, C4<0>, C4<0>;
+v0x63d002a5a0f0_0 .net/2u *"_ivl_10", 31 0, L_0x79d2c7ace0a8;  1 drivers
+L_0x79d2c7ace0f0 .functor BUFT 1, C4<0000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x63d002a89280_0 .net/2u *"_ivl_12", 15 0, L_0x79d2c7ace0f0;  1 drivers
+v0x63d002a89340_0 .net *"_ivl_14", 31 0, L_0x63d002a9ad80;  1 drivers
+v0x63d002a89420_0 .net *"_ivl_16", 31 0, L_0x63d002a9af20;  1 drivers
+v0x63d002a89550_0 .net *"_ivl_18", 0 0, L_0x63d002a9b060;  1 drivers
+L_0x79d2c7ace138 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x63d002a89610_0 .net/2u *"_ivl_20", 0 0, L_0x79d2c7ace138;  1 drivers
+L_0x79d2c7ace018 .functor BUFT 1, C4<00000000>, C4<0>, C4<0>, C4<0>;
+v0x63d002a896f0_0 .net *"_ivl_3", 7 0, L_0x79d2c7ace018;  1 drivers
+v0x63d002a897d0_0 .net *"_ivl_4", 15 0, L_0x63d002a8aa90;  1 drivers
+L_0x79d2c7ace060 .functor BUFT 1, C4<00000000>, C4<0>, C4<0>, C4<0>;
+v0x63d002a898b0_0 .net *"_ivl_7", 7 0, L_0x79d2c7ace060;  1 drivers
+v0x63d002a89990_0 .net "a", 7 0, v0x63d002a8a1d0_0;  1 drivers
+v0x63d002a89a70_0 .var "acc", 31 0;
+v0x63d002a89b50_0 .net "b", 7 0, v0x63d002a8a350_0;  1 drivers
+v0x63d002a89c30_0 .net "clk", 0 0, v0x63d002a8a450_0;  1 drivers
+v0x63d002a89cf0_0 .net "clr", 0 0, v0x63d002a8a520_0;  1 drivers
+v0x63d002a89db0_0 .net "en", 0 0, v0x63d002a8a5c0_0;  1 drivers
+v0x63d002a89e70_0 .net "overflow", 0 0, L_0x63d002a9b230;  alias, 1 drivers
+v0x63d002a89f30_0 .net "product", 15 0, L_0x63d002a8abd0;  1 drivers
+v0x63d002a8a010_0 .net "rst_n", 0 0, v0x63d002a8a8a0_0;  1 drivers
+E_0x63d002a6cac0/0 .event negedge, v0x63d002a8a010_0;
+E_0x63d002a6cac0/1 .event posedge, v0x63d002a89c30_0;
+E_0x63d002a6cac0 .event/or E_0x63d002a6cac0/0, E_0x63d002a6cac0/1;
+L_0x63d002a8a970 .concat [ 8 8 0 0], v0x63d002a8a1d0_0, L_0x79d2c7ace018;
+L_0x63d002a8aa90 .concat [ 8 8 0 0], v0x63d002a8a350_0, L_0x79d2c7ace060;
+L_0x63d002a8abd0 .arith/mult 16, L_0x63d002a8a970, L_0x63d002a8aa90;
+L_0x63d002a9ad80 .concat [ 16 16 0 0], L_0x63d002a8abd0, L_0x79d2c7ace0f0;
+L_0x63d002a9af20 .arith/sub 32, L_0x79d2c7ace0a8, L_0x63d002a9ad80;
+L_0x63d002a9b060 .cmp/gt 32, v0x63d002a89a70_0, L_0x63d002a9af20;
+L_0x63d002a9b230 .functor MUXZ 1, L_0x79d2c7ace138, L_0x63d002a9b060, v0x63d002a8a5c0_0, C4<>;
+    .scope S_0x63d002a88d70;
+T_1 ;
+    %wait E_0x63d002a6cac0;
+    %load/vec4 v0x63d002a8a010_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.0, 8;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x63d002a89a70_0, 0;
+    %jmp T_1.1;
+T_1.0 ;
+    %load/vec4 v0x63d002a89cf0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.2, 8;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x63d002a89a70_0, 0;
+    %jmp T_1.3;
+T_1.2 ;
+    %load/vec4 v0x63d002a89db0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_1.4, 8;
+    %load/vec4 v0x63d002a89a70_0;
+    %pushi/vec4 0, 0, 16;
+    %load/vec4 v0x63d002a89f30_0;
+    %concat/vec4; draw_concat_vec4
+    %add;
+    %assign/vec4 v0x63d002a89a70_0, 0;
+T_1.4 ;
+T_1.3 ;
+T_1.1 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_0x63d002a294f0;
+T_2 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x63d002a8a800_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x63d002a8a690_0, 0, 32;
+    %end;
+    .thread T_2;
+    .scope S_0x63d002a294f0;
+T_3 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x63d002a8a450_0, 0, 1;
+    %end;
+    .thread T_3;
+    .scope S_0x63d002a294f0;
+T_4 ;
+    %delay 5000, 0;
+    %load/vec4 v0x63d002a8a450_0;
+    %inv;
+    %store/vec4 v0x63d002a8a450_0, 0, 1;
+    %jmp T_4;
+    .thread T_4;
+    .scope S_0x63d002a294f0;
+T_5 ;
+    %vpi_call 2 13 "$dumpfile", "tb_mac_unit.vcd" {0 0 0};
+    %vpi_call 2 13 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x63d002a294f0 {0 0 0};
+    %pushi/vec4 0, 0, 19;
+    %split/vec4 8;
+    %store/vec4 v0x63d002a8a350_0, 0, 8;
+    %split/vec4 8;
+    %store/vec4 v0x63d002a8a1d0_0, 0, 8;
+    %split/vec4 1;
+    %store/vec4 v0x63d002a8a520_0, 0, 1;
+    %split/vec4 1;
+    %store/vec4 v0x63d002a8a5c0_0, 0, 1;
+    %store/vec4 v0x63d002a8a8a0_0, 0, 1;
+    %wait E_0x63d002a6c3e0;
+    %delay 1000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x63d002a8a8a0_0, 0, 1;
+    %vpi_call 2 15 "$display", "\012=== mac_unit testbench ===" {0 0 0};
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x63d002a8a5c0_0, 0, 1;
+    %pushi/vec4 3, 0, 8;
+    %store/vec4 v0x63d002a8a1d0_0, 0, 8;
+    %pushi/vec4 4, 0, 8;
+    %store/vec4 v0x63d002a8a350_0, 0, 8;
+    %wait E_0x63d002a6c3e0;
+    %delay 1000, 0;
+    %load/vec4 v0x63d002a8a2b0_0;
+    %store/vec4 v0x63d002a58170_0, 0, 32;
+    %pushi/vec4 12, 0, 32;
+    %store/vec4 v0x63d002a57320_0, 0, 32;
+    %pushi/vec4 858403901, 0, 32; draw_string_vec4
+    %pushi/vec4 825368608, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 8224, 0, 16; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x63d002a58bd0_0, 0, 80;
+    %fork TD_tb_mac_unit.check, S_0x63d002a29680;
+    %join;
+    %pushi/vec4 5, 0, 8;
+    %store/vec4 v0x63d002a8a1d0_0, 0, 8;
+    %pushi/vec4 6, 0, 8;
+    %store/vec4 v0x63d002a8a350_0, 0, 8;
+    %wait E_0x63d002a6c3e0;
+    %delay 1000, 0;
+    %load/vec4 v0x63d002a8a2b0_0;
+    %store/vec4 v0x63d002a58170_0, 0, 32;
+    %pushi/vec4 42, 0, 32;
+    %store/vec4 v0x63d002a57320_0, 0, 32;
+    %pushi/vec4 1633903403, 0, 32; draw_string_vec4
+    %pushi/vec4 858799412, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 12832, 0, 16; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x63d002a58bd0_0, 0, 80;
+    %fork TD_tb_mac_unit.check, S_0x63d002a29680;
+    %join;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x63d002a8a5c0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x63d002a8a520_0, 0, 1;
+    %wait E_0x63d002a6c3e0;
+    %delay 1000, 0;
+    %load/vec4 v0x63d002a8a2b0_0;
+    %store/vec4 v0x63d002a58170_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x63d002a57320_0, 0, 32;
+    %pushi/vec4 1668051501, 0, 32; draw_string_vec4
+    %pushi/vec4 1043341344, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 8224, 0, 16; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x63d002a58bd0_0, 0, 80;
+    %fork TD_tb_mac_unit.check, S_0x63d002a29680;
+    %join;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x63d002a8a520_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x63d002a8a5c0_0, 0, 1;
+    %pushi/vec4 255, 0, 8;
+    %store/vec4 v0x63d002a8a1d0_0, 0, 8;
+    %pushi/vec4 255, 0, 8;
+    %store/vec4 v0x63d002a8a350_0, 0, 8;
+    %wait E_0x63d002a6c3e0;
+    %delay 1000, 0;
+    %load/vec4 v0x63d002a8a2b0_0;
+    %store/vec4 v0x63d002a58170_0, 0, 32;
+    %pushi/vec4 65025, 0, 32;
+    %store/vec4 v0x63d002a57320_0, 0, 32;
+    %pushi/vec4 12853, 0, 32; draw_string_vec4
+    %pushi/vec4 891957813, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 13600, 0, 16; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x63d002a58bd0_0, 0, 80;
+    %fork TD_tb_mac_unit.check, S_0x63d002a29680;
+    %join;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x63d002a8a8a0_0, 0, 1;
+    %wait E_0x63d002a6c3e0;
+    %delay 1000, 0;
+    %load/vec4 v0x63d002a8a2b0_0;
+    %store/vec4 v0x63d002a58170_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x63d002a57320_0, 0, 32;
+    %pushi/vec4 1920169005, 0, 32; draw_string_vec4
+    %pushi/vec4 1043341344, 0, 32; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %pushi/vec4 8224, 0, 16; draw_string_vec4
+    %concat/vec4; draw_string_vec4
+    %store/vec4 v0x63d002a58bd0_0, 0, 80;
+    %fork TD_tb_mac_unit.check, S_0x63d002a29680;
+    %join;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x63d002a8a8a0_0, 0, 1;
+    %vpi_call 2 21 "$display", "\012--- %0d passed, %0d failed ---", v0x63d002a8a800_0, v0x63d002a8a690_0 {0 0 0};
+    %vpi_call 2 22 "$finish" {0 0 0};
+    %end;
+    .thread T_5;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb/tb_mac_unit.v";
+    "rtl/mac_unit.v";
